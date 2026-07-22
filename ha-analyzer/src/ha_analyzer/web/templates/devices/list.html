@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Пристрої</h1>
+<p class="muted">Перегляд лише для читання. Створення пристроїв і прив'язка ролей — через розмову з ha-analyzer-config MCP.</p>
+<table>
+  <tr><th>Ключ</th><th>Назва</th><th>Тип</th><th></th></tr>
+  {% for d in devices %}
+  <tr>
+    <td>{{ d.key }}</td>
+    <td>{{ d.name }}</td>
+    <td>{{ d.device_type.name }}</td>
+    <td><a href="/devices/{{ d.id }}">деталі</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

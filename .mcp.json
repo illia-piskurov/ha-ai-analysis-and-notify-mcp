@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "ha-data": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "C:/Starlord/Programming/ha-mcp/ha-data-mcp",
+        "ha-data-mcp"
+      ]
+    },
+    "ha-analyzer-config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "C:/Starlord/Programming/ha-mcp/ha-analyzer",
+        "ha-analyzer-mcp"
+      ]
+    }
+  }
+}

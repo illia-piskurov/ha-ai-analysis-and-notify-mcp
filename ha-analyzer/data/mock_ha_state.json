@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "sensor.mock_coolant_temp": {
+      "history": [
+        {
+          "state": "85",
+          "last_changed": "2026-07-16T16:23:51.561100+03:00"
+        }
+      ],
+      "state": "85",
+      "last_updated": "2026-07-16T16:23:51.561100+03:00",
+      "unit_of_measurement": "°C",
+      "friendly_name": "Mock Gen coolant_temp"
+    },
+    "sensor.mock_oil_pressure": {
+      "history": [
+        {
+          "state": "4",
+          "last_changed": "2026-07-16T16:23:51.583169+03:00"
+        }
+      ],
+      "state": "4",
+      "last_updated": "2026-07-16T16:23:51.583169+03:00",
+      "unit_of_measurement": "bar",
+      "friendly_name": "Mock Gen oil_pressure"
+    },
+    "sensor.mock_load_percentage": {
+      "history": [
+        {
+          "state": "60",
+          "last_changed": "2026-07-16T16:23:51.606482+03:00"
+        }
+      ],
+      "state": "60",
+      "last_updated": "2026-07-16T16:23:51.606482+03:00",
+      "unit_of_measurement": "%",
+      "friendly_name": "Mock Gen load_percentage"
+    },
+    "binary_sensor.mock_running": {
+      "history": [
+        {
+          "state": "on",
+          "last_changed": "2026-07-16T16:23:51.637318+03:00"
+        }
+      ],
+      "state": "on",
+      "last_updated": "2026-07-16T16:23:51.637318+03:00",
+      "friendly_name": "Mock Gen running"
+    },
+    "binary_sensor.mock_alarm_level_1": {
+      "history": [
+        {
+          "state": "off",
+          "last_changed": "2026-07-16T16:23:51.658505+03:00"
+        }
+      ],
+      "state": "off",
+      "last_updated": "2026-07-16T16:23:51.658505+03:00",
+      "friendly_name": "Mock Gen alarm_level_1"
+    },
+    "sensor.mock_fuel_level": {
+      "history": [
+        {
+          "state": "70",
+          "last_changed": "2026-07-16T16:23:51.684213+03:00"
+        }
+      ],
+      "state": "70",
+      "last_updated": "2026-07-16T16:23:51.684213+03:00",
+      "unit_of_measurement": "%",
+      "friendly_name": "Mock Gen fuel_level"
+    }
+  },
+  "notifications": []
+}

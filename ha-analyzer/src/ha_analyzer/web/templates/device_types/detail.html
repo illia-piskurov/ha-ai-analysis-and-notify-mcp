@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ dtype.name }} <span class="muted">({{ dtype.key }})</span></h1>
+<p class="muted">{{ dtype.description }}</p>
+<p class="muted">Перегляд лише для читання. Додавання/редагування ролей, знань і trigger rules — через розмову з ha-analyzer-config MCP.</p>
+
+<h2>Ролі</h2>
+<table>
+  <tr><th>Ключ</th><th>Мітка</th><th>Тип даних</th><th>Одиниця</th><th>Конфіг</th></tr>
+  {% for role in dtype.roles %}
+  <tr>
+    <td>{{ role.role_key }}</td>
+    <td>{{ role.label }}</td>
+    <td><span class="badge">{{ role.data_type }}</span></td>
+    <td>{{ role.unit or "" }}</td>
+    <td class="muted">{{ role.config_json or "" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Знання / евристики</h2>
+<table>
+  <tr><th>Тип</th><th>Текст</th></tr>
+  {% for note in dtype.knowledge_notes %}
+  <tr>
+    <td><span class="badge">{{ note.kind }}</span></td>
+    <td>{{ note.text }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Trigger rules (виконувані правила моніторингу)</h2>
+<table>
+  <tr><th>Роль</th><th>Умова</th><th>Sustained</th><th>Cooldown</th><th>Severity</th><th>Шлях</th><th>Опис / шаблон</th></tr>
+  {% for rule in rules %}
+  <tr>
+    <td>{{ rule.role_key }}</td>
+    <td>
+      {% if rule.condition == "stuck_equals" %}
+        = {{ rule.stuck_value }}
+      {% else %}
+        {{ rule.condition }} {{ rule.threshold }}
+      {% endif %}
+      {% if rule.guard_role_key %}<br><span class="muted">за умови {{ rule.guard_role_key }} = {{ rule.guard_value }}</span>{% endif %}
+    </td>
+    <td>{{ rule.sustained_minutes }} хв</td>
+    <td>{{ rule.cooldown_minutes }} хв</td>
+    <td><span class="badge">{{ rule.severity }}</span></td>
+    <td><span class="badge">{{ "LLM" if rule.use_llm_analysis else "шаблон" }}</span></td>
+    <td class="muted">{{ rule.message_hint }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Типи пристроїв</h1>
+<p class="muted">Перегляд лише для читання. Додавання/редагування — через розмову з ha-analyzer-config MCP.</p>
+<table>
+  <tr><th>Ключ</th><th>Назва</th><th>Ролей</th><th></th></tr>
+  {% for dt in device_types %}
+  <tr>
+    <td>{{ dt.key }}</td>
+    <td>{{ dt.name }}</td>
+    <td>{{ dt.roles|length }}</td>
+    <td><a href="/device-types/{{ dt.id }}">деталі</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

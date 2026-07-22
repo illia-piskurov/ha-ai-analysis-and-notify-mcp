@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ device.name }} <span class="muted">({{ device.key }}) — {{ device.device_type.name }}</span></h1>
+<p class="muted">Перегляд лише для читання. Прив'язку ролей до HA-сутностей змінюйте через розмову з ha-analyzer-config MCP (search_entities + bind_role).</p>
+
+<h2>Прив'язка ролей до HA-сутностей</h2>
+<table>
+  <tr><th>Роль</th><th>Тип</th><th>Сутність HA</th></tr>
+  {% for role in device.device_type.roles %}
+  {% set binding = bindings_by_role.get(role.id) %}
+  <tr>
+    <td>{{ role.label }}<br><span class="muted">{{ role.role_key }}</span></td>
+    <td><span class="badge">{{ role.data_type }}</span> {{ role.unit or "" }}</td>
+    <td>{{ binding.entity_id if binding else "— не прив'язано —" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

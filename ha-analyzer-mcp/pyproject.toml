@@ -1,0 +1,31 @@
+[project]
+name = "ha-analyzer-mcp"
+version = "0.1.0"
+description = "Тонкий MCP-клієнт до ha-analyzer Control API — жодного прямого доступу до БД."
+readme = "README.md"
+authors = [
+    { name = "Illia Piskurov", email = "piskryov@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp[cli]>=1.28.1",
+    "python-dotenv>=1.2.2",
+]
+
+[project.scripts]
+ha-analyzer-mcp = "ha_analyzer_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.11.16,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
