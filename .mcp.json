@@ -14,7 +14,7 @@
       "args": [
         "run",
         "--directory",
-        "C:/Starlord/Programming/ha-mcp/ha-analyzer",
+        "C:/Starlord/Programming/ha-mcp/ha-analyzer-mcp",
         "ha-analyzer-mcp"
       ]
     }

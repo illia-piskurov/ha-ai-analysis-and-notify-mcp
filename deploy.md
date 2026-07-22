@@ -149,7 +149,7 @@ After=network-online.target
 [Service]
 Type=simple
 WorkingDirectory=/opt/ha-mcp/ha-analyzer
-ExecStart=/root/.local/bin/uv run python -m ha_analyzer.cli web
+ExecStart=/root/.local/bin/uv run python -m uvicorn ha_analyzer.web.app:app --host 0.0.0.0 --port 8787
 Restart=on-failure
 RestartSec=10
 User=root
@@ -202,3 +202,49 @@ systemctl restart ha-analyzer-web   # якщо запущена
 ```
 
 Схема БД (`Base.metadata.create_all`) підхоплює нові таблиці автоматично при старті — окремих міграцій поки не потрібно (додавання таблиць, не зміна існуючих).
+
+
+## Сброс базы
+
+Проверил: init-db действительно не вызывает seed() и делает только Base.metadata.create_all(engine) — то есть
+создаёт таблицы, но не добавляет ни generator/compressor, ни mock-устройства.
+
+Причина в другом: файл базы уже лежит в репозитории и отслеживается Git:
+Это несоответствие deploy.md: продовая БД не должна быть закоммичена в репозиторий. Пока не удаляйте ничего, если
+уже успели добавить реальные данные.
+
+Если в этой БД только демо и вы хотите начать чисто, сделайте обратимый бэкап и создайте новую:
+
+cd /opt/ha-mcp/ha-analyzer
+systemctl stop ha-analyzer-worker ha-analyzer-web
+
+mv data/ha_analyzer.db data/ha_analyzer.db.demo-backup
+uv run python -m ha_analyzer.cli init-db
+
+systemctl start ha-analyzer-worker ha-analyzer-web
+
+Старый файл останется как data/ha_analyzer.db.demo-backup, его не удаляем. Затем в вебке не должно быть demo
+generator/compressor.
+
+ ~/ha-ai-analysis-and-notify-mcp/ha-analyzer сейчас тут лежит. Как переместить правильно?
+
+
+• Остановите сервисы, переместите весь репозиторий в ожидаемый инструкцией путь и запустите снова:
+
+  systemctl stop ha-analyzer-worker ha-analyzer-web
+
+  cd /opt/ha-mcp/ha-analyzer
+  /root/.local/bin/uv sync
+
+  systemctl daemon-reload
+  systemctl start ha-analyzer-worker
+  systemctl start ha-analyzer-web
+  systemctl status ha-analyzer-worker
+
+  Проверка пути:
+
+  ls -la /opt/ha-mcp/ha-analyzer
+
+  После этого WorkingDirectory=/opt/ha-mcp/ha-analyzer в обоих unit-файлах уже будет правильным, менять их не
+  нужно.
+  ничего не вывела — проверка пройдена и перенос выполнен.

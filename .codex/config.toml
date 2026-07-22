@@ -1,0 +1,11 @@
+[mcp_servers.ha-data]
+command = "uv"
+args = ["run", "--directory", "C:/Starlord/Programming/ha-mcp/ha-data-mcp", "ha-data-mcp"]
+cwd = "C:/Starlord/Programming/ha-mcp/ha-data-mcp"
+startup_timeout_sec = 20.0
+
+[mcp_servers.ha-analyzer-config]
+command = "uv"
+args = ["run", "--directory", "C:/Starlord/Programming/ha-mcp/ha-analyzer-mcp", "ha-analyzer-mcp"]
+cwd = "C:/Starlord/Programming/ha-mcp/ha-analyzer-mcp"
+startup_timeout_sec = 20.0
